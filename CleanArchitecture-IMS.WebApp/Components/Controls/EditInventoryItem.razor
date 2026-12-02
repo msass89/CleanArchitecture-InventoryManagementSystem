@@ -1,0 +1,65 @@
+﻿@page "/editinventoryitem/{id:int}"
+
+@inject IEditInventoryItemUseCase EditInventoryItemUseCase
+@inject IViewInventoryItemByIdUseCase ViewInventoryItemByIdUseCase
+@inject NavigationManager NavigationManager
+
+<h3>EditInventoryItem</h3>
+
+@if(inventoryItem != null)
+{
+    <EditForm Model="inventoryItem" FormName="editInventoryItem" OnValidSubmit="Save">
+        <InputNumber @bind-Value="inventoryItem.ItemId" hidden/>
+        <div class="form-group">
+            <label for="name">Inventory Name: </label>
+            <InputText id="name" @bind-Value="inventoryItem.ItemName" class="form-control"></InputText>
+        </div>
+        <div class="form-group">
+            <label for="quantity">Quantity: </label>
+            <InputNumber id="quantity" @bind-Value="inventoryItem.Quantity" class="form-control"></InputNumber>
+        </div>
+        <div class="form-group">
+            <label for="price">Price: </label>
+            <InputNumber id="price" @bind-Value="inventoryItem.Price" class="form-control"></InputNumber>
+        </div>
+        <br />
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="/inventory" class="btn btn-secondary">Cancel</a>
+        <br />
+        <br />
+        <DataAnnotationsValidator></DataAnnotationsValidator> <!--validates the form input according to the data annotation of the model-->
+        <ValidationSummary></ValidationSummary> <!--shows the error messages according to the data annotation of the model-->
+    </EditForm>
+}
+
+@code {
+    [SupplyParameterFromForm]// maps the data from the form to the InventoryItem
+    private InventoryItem? inventoryItem { get; set; }
+
+    [Parameter]
+    public int Id { get; set; } 
+
+    protected override async Task OnParametersSetAsync()
+    {
+        // '??=' only assigns a value to inventoryItem if it is null.
+        // This prevents the form data from being overwritten when the component
+        // is reinitialized after an internal POST request.
+        this.inventoryItem ??= await ViewInventoryItemByIdUseCase.ExecuteAsync(this.Id);
+
+        if(this.inventoryItem == null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    private async Task Save()
+    {
+        if (this.inventoryItem == null)
+            return;
+
+        await EditInventoryItemUseCase.ExecuteAsync(inventoryItem);
+
+        NavigationManager.NavigateTo("/inventory"); //after adding the new inventory item, navigate back to the inventory page
+    }
+
+}

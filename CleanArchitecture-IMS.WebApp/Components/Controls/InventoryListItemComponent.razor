@@ -5,7 +5,7 @@
         <td>@InventoryItem.Quantity</td>
         <td>@InventoryItem.Price.ToString("c")</td> <!-- "c" indicates the formatation to the currency format -->
         <td>
-            <button type="button" class="btn btn-light">Edit</button>
+            <a class="btn btn-primary" href="/editinventoryitem/@InventoryItem.ItemId">Edit</a>
         </td>
     </tr>
 }

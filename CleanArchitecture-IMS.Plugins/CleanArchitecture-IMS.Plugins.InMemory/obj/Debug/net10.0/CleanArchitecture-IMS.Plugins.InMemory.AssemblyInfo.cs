@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CleanArchitecture-IMS.Plugins.InMemory")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6f6b6b657cae6d60d45e323e226ef9094f4ec16c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b5350d6cbc512a5767c40956acc400b8124b08f8")]
 [assembly: System.Reflection.AssemblyProductAttribute("CleanArchitecture-IMS.Plugins.InMemory")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CleanArchitecture-IMS.Plugins.InMemory")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

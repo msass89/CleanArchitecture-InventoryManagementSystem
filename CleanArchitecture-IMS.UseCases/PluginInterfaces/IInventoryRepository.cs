@@ -9,5 +9,7 @@ namespace CleanArchitecture_IMS.UseCases.PluginInterfaces
     {
         Task AddInventoryItem(InventoryItem inventoryItem);
         Task<IEnumerable<InventoryItem>> GetInventoryItemsByNameAsync(string name);
+        Task EditInventoryItem(InventoryItem inventoryItem);
+        Task<InventoryItem?> GetInventoryItemById(int id);
     }
 }
